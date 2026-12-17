@@ -1,4 +1,4 @@
-# Pocketwise
+# Pocketwise — 5th Semester Mini Project for college.
 
 A complete student expense-tracking web application with a responsive dashboard, monthly budgets, receipt OCR and expense-aware AI chat. Designed for Vercel, with no npm runtime dependencies or build step.
 
