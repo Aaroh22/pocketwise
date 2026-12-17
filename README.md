@@ -94,6 +94,8 @@ Replace `YOUR_USERNAME`. GitHub may request authentication using its normal cred
 
 ## 4. Deploy to Vercel
 
+Changes pushed or merged into `main` deploy to the [live Pocketwise site](https://pocketwise-campus.vercel.app) once the Vercel build succeeds. Keep `.env.local` and presenter credentials out of Git.
+
 ### GitHub import (easiest)
 
 1. Visit https://vercel.com/new and import the repository.
