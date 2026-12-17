@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#143d35">
+    <meta name="description" content="Pocketwise — a calmer way to manage student spending. Track expenses, scan receipts and ask about your money.">
+    <title>Pocketwise — Your money, in focus</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app"><p class="loading">Opening your workspace…</p></div>
+    <dialog id="modal" aria-label="Pocketwise"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script>
+      if (location.protocol === 'file:' && /\/index\.html$/i.test(location.pathname)) {
+        location.replace('./Pocketwise.html');
+      }
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

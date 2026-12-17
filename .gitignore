@@ -1,0 +1,10 @@
+.env*
+!.env.example
+node_modules/
+.vercel/
+.DS_Store
+
+*.zip
+Pocketwise.html
+private/
+public/

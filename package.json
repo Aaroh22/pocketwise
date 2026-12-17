@@ -1,0 +1,16 @@
+{
+  "name": "pocketwise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server.mjs",
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check lib/domain.js && node --check lib/backend.js && node --check api/config.js && node --check api/chat.js && node --check api/data.js && node --check scripts/build-demo.mjs",
+    "build:demo": "node scripts/build-demo.mjs"
+  }
+}

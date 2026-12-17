@@ -1,0 +1,11 @@
+.env*
+!.env.example
+tests/
+server.mjs
+
+*.zip
+Pocketwise.html
+scripts/
+*.command
+private/
+public/
