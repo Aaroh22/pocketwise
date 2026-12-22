@@ -12,7 +12,7 @@ Keep .env.local private. Share only the prepared ZIP. The ZIP excludes this mach
 
 ## Presenting Pocketwise offline
 
-Open **Pocketwise.html** in a browser for the offline demo. The file includes the English OCR engine, fonts, example image and application code. Use [the two-minute demo guide](DEMO.md) for the walkthrough and expected totals. A fresh demo has two months of sample expenses. Use Settings → Reset demo between presentations. Resetting replaces all demo edits.
+Run `npm run build:demo` to create **Pocketwise.html** (it is not stored in Git), then open it in a browser for the offline demo. The file includes the English OCR engine, fonts, example image and application code. Use [the two-minute demo guide](DEMO.md) for the walkthrough and expected totals. A fresh demo has two months of sample expenses. Use Settings → Reset demo between presentations. Resetting replaces all demo edits.
 
 Demo records are browser-local. Storage for local files depends on browser settings and file location. If storage is blocked, keep the tab open and export a CSV before closing. The exported CSV reflects the selected month, search and category filters.
 
@@ -35,7 +35,7 @@ After changing the source, run `npm run build:demo` to regenerate Pocketwise.htm
 - Monthly budget editing, remaining balance and 80% / over-budget notices.
 - Export filtered monthly expenses to CSV (spreadsheet-formula injection escaped).
 - Browser OCR using Tesseract.js 6.0.1, English printed receipts, JPG/PNG/WebP up to 8 MB and 24 MP. Images remain in the browser. OCR runs with bundled assets, including on first use.
-- Review extracted merchant, final amount and date before saving. Category is chosen by the user. Ambiguous/missing fields require human review; the date defaults to today if extraction fails. Receipt parser expects DD/MM/YYYY or DD-MM-YYYY; inspect other date formats manually.
+- Review extracted merchant, final amount and date before saving. Category is chosen by the user. Ambiguous/missing fields require human review; the date defaults to today if extraction fails. Receipt parser reads day-first dates such as 05/11/2026, 05.11.26 and 05 Nov 2026; inspect other date formats manually.
 - Email/password sign-up, confirmation, login, password-reset flow and sign-out through Supabase Auth.
 - Supabase Postgres persistence with row-level security per account.
 - Gemini interprets expense questions into a restricted query plan. Server validates the plan, fetches the authenticated user's records and computes exact results. Responses are deterministic text templates. No generated SQL is executed, and the model never calculates totals. It receives the question and current date, not the transaction ledger.
@@ -75,22 +75,18 @@ Example questions:
 - What was my biggest expense yesterday?
 - Compare my transport spending this month with last month.
 
-Dates are interpreted using Asia/Kolkata. Weeks run Monday–Sunday. The dashboard month selector filters dashboard records, while cloud chat interprets the dates in your question relative to today. The offline calculator uses the selected month as “this month” and supports the previous month, comparisons and remaining budget. It is also available to cloud users when Gemini is unconfigured. Ambiguous/unsupported questions ask for clarification. Inspect the dates shown in every answer.
+Dates are interpreted using Asia/Kolkata. Weeks run Monday–Sunday. The dashboard month selector filters dashboard records, while cloud chat interprets the dates in your question relative to today. The offline calculator uses the selected month as “this month” and supports the previous month, today, yesterday, this week, last week, month comparisons and remaining budget. It is also available to cloud users when Gemini is unconfigured. Ambiguous/unsupported questions ask for clarification. Inspect the dates shown in every answer.
 
-## 3. Upload to GitHub
-
-Create an **empty** GitHub repository (no README or .gitignore), then inside this folder run:
+## 3. Work on the code
 
 ```bash
-git init
-git add .
-git commit -m "Build Pocketwise expense tracker with OCR and AI chat"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/pocketwise.git
-git push -u origin main
+git clone https://github.com/Aaroh22/pocketwise.git
+cd pocketwise
+git switch -c my-change
+npm test
 ```
 
-Replace `YOUR_USERNAME`. GitHub may request authentication using its normal credential flow. `.env.local` is ignored. Confirm `git status` does not list a secret file before committing.
+Work on a branch, then open a pull request into `main`. `.env.local` is ignored. Confirm `git status` does not list a secret file before committing.
 
 ## 4. Deploy to Vercel
 
@@ -165,7 +161,6 @@ The automated tests use mocked cloud responses. Separate live Supabase tests wit
 - https://ai.google.dev/gemini-api/docs/structured-output
 - https://github.com/naptha/tesseract.js
 - Huang et al. (2019), ICDAR2019 Competition on Scanned Receipt OCR and Information Extraction: https://arxiv.org/abs/2103.10213
-- Yao et al. (ICLR 2023), ReAct: Synergizing Reasoning and Acting in Language Models: https://arxiv.org/abs/2210.03629
 
 ## Team
 
@@ -179,6 +174,6 @@ Upload `examples/sample-receipt.png` in Scan receipt. Expected fields: CAMPUS CA
 
 ### Verification
 
-- 27 automated tests and the syntax checks passed.
+- 29 automated tests and the syntax checks passed.
 - Headless WebKit and Chromium verified the portable demo offline and the local server. Checks covered expense creation, editing, deletion, reload, filters, CSV contents, budget thresholds, spending questions, month selection, reset and two OCR input methods.
 - The included image was recognized as CAMPUS CAFE, ₹130 and 5 November 2026. Recognition on other images will depend on image quality and format.

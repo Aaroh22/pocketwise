@@ -139,7 +139,6 @@ test('offline questions use the selected month and current ledger', () => {
   assert.match(ask('How much did I spend on transport last month?'), /₹80.00/);
   assert.match(ask('Compare this month with last month'), /Difference: -₹79.70/);
   assert.match(ask('How much do I have left?'), /₹99.70 remaining/);
-  assert.match(ask('How much did I spend on food last week?'), /Try a suggested question/);
   assert.match(ask('How much did I spend on food and transport?'), /Try a suggested question/);
 });
 
@@ -153,4 +152,21 @@ test('receipt accepts integer totals, ignores item counts and rejects impossible
   assert.equal(r.date, '2026-01-05');
   assert.equal(r.amount, 1130);
   assert.equal(parseReceipt('Cafe\n31/02/2026\nTotal 100').date, '');
+});
+
+test('offline questions understand days, weeks and category expenses', () => {
+  // 2 November 2026 is a Monday.
+  const ask = (q) => localAnswer(rows, q, '2026-11', 100, '2026-11-02');
+  assert.match(ask('How much did I spend today?'), /2026-11-02 to 2026-11-02[\s\S]*₹0.20/);
+  assert.match(ask('How much did I spend on food yesterday?'), /₹0.10/);
+  assert.match(ask('How much did I spend on food this week?'), /2026-11-02 to 2026-11-08/);
+  assert.match(ask('How much did I spend on food last week?'), /2026-10-26 to 2026-11-01[\s\S]*₹0.10/);
+  assert.match(ask('Food expenses this month'), /₹0.30/);
+});
+
+test('receipt reads more date and total layouts', () => {
+  for (const d of ['05.11.2026', '05/11/26', '05 Nov 2026', '5-November-2026'])
+    assert.equal(parseReceipt(`Cafe\n${d}\nTotal 130`).date, '2026-11-05', d);
+  for (const total of ['TOTAL\n130.00', 'TOTAL (incl. tax) 130.00', 'Total incl. of all taxes Rs. 130/-'])
+    assert.equal(parseReceipt(`Cafe\n${total}`).amount, 130, total);
 });
